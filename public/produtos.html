@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Cadastro de Produtos</h1>
+
+        <input type="text" id="nomeProduto" placeholder="Nome produto">
+
+        <input type="number" id="quantidadeInicial" placeholder="Quantidade Inicial em Estoque" min="0" value="0">
+
+        <select id="categoria">
+            <option value="1">Calça</option>
+            <option value="2">Camisa</option>
+            <option value="3">Vestido</option>
+        </select>
+
+        <button onclick="cadastrarProduto()">
+            Cadastrar Produto
+        </button>
+
+        <input type="text" id="pesquisaProduto" placeholder="🔍 Pesquisar produto por nome ou categoria..." style="margin-top: 20px; margin-bottom: 10px;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaProdutos"></tbody>
+        </table>
+
+        <button onclick="window.location.href='principal.html'">
+            Voltar
+        </button>
+
+    </div>
+</div>
+
+<script src="produtos.js"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+:root {
+    --brand-primary: #2563eb;
+    --brand-hover: #1d4ed8;
+    --brand-glow: rgba(37, 99, 235, 0.15);
+    
+    --slate-50:  #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-700: #334155;
+    --slate-900: #0f172a;
+
+    --success: #10b981;
+    --success-bg: #f0fdf4;
+    --danger: #ef4444;
+    --danger-bg: #fef2f2;
+
+    --radius: 12px;
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Container principal ajustável */
+.container {
+    width: 100%;
+    max-width: 900px; /* Largura ideal para as telas com tabelas */
+    margin: 0 auto;
+    transition: var(--transition);
+}
+
+/* 🧠 REGRA INTELIGENTE: Se o container guardar a tela de login, encolhe para ficar elegante */
+.container:has(#formLogin) {
+    max-width: 440px; 
+}
+
+/* ==========================================================================
+   2. ESTILIZAÇÃO DO CARTÃO BRANCO (CARD)
+   ========================================================================== */
+.card {
+    background-color: #ffffff;
+    border-radius: var(--radius);
+    padding: 45px 40px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--slate-200);
+    position: relative;
+    width: 100%;
+}
+
+/* Linha decorativa premium no topo de qualquer cartão */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brand-primary), #60a5fa);
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--slate-900);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--slate-400);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Tag de usuário logado (usado na principal.html) */
+#usuario {
+    background-color: rgba(37, 99, 235, 0.08);
+    color: var(--brand-primary);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    display: table;
+    margin: -10px auto 25px auto;
+}
+
+/* ==========================================================================
+   3. CAIXAS DE TEXTO (Mapeado exatamente com os tipos do seu HTML)
+   ========================================================================== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+    display: block;
+    width: 100%;
+    height: 54px; /* Força uma altura excelente e moderna para todos os campos */
+    padding: 0 18px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--slate-900);
+    background-color: var(--slate-50);
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    outline: none;
+    transition: var(--transition);
+}
+
+input::placeholder {
+    color: var(--slate-400);
+}
+
+/* Efeito ao clicar nas caixas de texto */
+input:focus,
+select:focus {
+    background-color: #ffffff;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px var(--brand-glow);
+}
+
+/* Customização do Select nativo */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 14px;
+    padding-right: 45px;
+    cursor: pointer;
+}
+
+/* Oculta as setas nativas do input de número */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ==========================================================================
+   4. ESTRUTURA DO FORMULÁRIO DE LOGIN (#formLogin)
+   ========================================================================== */
+#formLogin {
+    width: 100%;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Força os campos internos do formulário de login a terem espaçamento correto */
+#formLogin input {
+    margin-bottom: 16px;
+}
+
+/* Parágrafo de feedback de erro ou aviso na tela de login */
+#mensagem {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--danger);
+    margin: 10px 0;
+    min-height: 20px;
+}
+
+/* ==========================================================================
+   5. BOTÕES E LINKS DE NAVEGAÇÃO
+   ========================================================================== */
+button, button[type="submit"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 54px; /* Mesma altura dos inputs para simetria perfeita */
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-hover) 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+button:hover, button[type="submit"]:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.25);
+}
+
+button:active, button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Links (Criar conta / Voltar ao Painel) */
+a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 54px;
+    background-color: var(--slate-100);
+    color: var(--slate-700);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius);
+    margin-top: 15px;
+    transition: var(--transition);
+    border: 1px solid var(--slate-200);
+}
+
+a:hover {
+    background-color: var(--slate-700);
+    color: #ffffff;
+    border-color: var(--slate-700);
+}
+
+/* Botão de Logout */
+button[onclick*="logout"] {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    box-shadow: none;
+    margin-top: 25px;
+}
+
+button[onclick*="logout"]:hover {
+    background: var(--danger);
+    color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.2);
+}
+
+/* ==========================================================================
+   6. TABELAS (PRODUTOS E ESTOQUE)
+   ========================================================================== */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 30px 0 15px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--slate-200);
+}
+
+th {
+    background-color: var(--slate-50);
+    color: var(--slate-700);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--slate-200);
+}
+
+td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--slate-200);
+    color: var(--slate-700);
+    font-size: 14.5px;
+    background-color: #ffffff;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: var(--slate-50);
+}
+
+/* Botões pequenos dentro da tabela de produtos */
+td button {
+    height: 36px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    margin-bottom: 0 !important;
+    display: inline-flex !important;
+    width: auto !important;
+}
+
+td button[onclick*="editar"] {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+    box-shadow: none;
+}
+
+td button[onclick*="editar"]:hover {
+    background: var(--success) !important;
+    color: #ffffff !important;
+}
+
+td button[onclick*="excluir"] {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    box-shadow: none;
+}
+
+td button[onclick*="excluir"]:hover {
+    background: var(--danger) !important;
+    color: #ffffff !important;
+}
+
+/* Alerta de Estoque Baixo */
+.alerta {
+    display: inline-flex;
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    text-transform: uppercase;
+}

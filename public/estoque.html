@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+
+            <h1>Gestão de Estoque</h1>
+            <h2>Controle de Entrada e Saída</h2>
+
+            <input type="number" id="idVariacao" placeholder="ID da Variação">
+
+            <select id="tipo">
+                <option value="ENTRADA">Entrada de Estoque</option>
+                <option value="SAIDA">Saída de Estoque</option>
+            </select>
+
+            <input type="number" id="quantidade" placeholder="Quantidade">
+
+            <input type="datetime-local" id="dataMovimentacao">
+
+            <button onclick="movimentarEstoque()">
+                Movimentar Estoque
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Variação</th>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Data Estocagem</th> 
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaEstoque"></tbody>
+            </table>
+
+            <a href="principal.html">
+                Voltar ao Painel
+            </a>
+
+        </div>
+    </div>
+
+    <script src="estoque.js"></script>
+</body>
+</html>
